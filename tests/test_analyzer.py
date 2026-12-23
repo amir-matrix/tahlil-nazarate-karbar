@@ -64,3 +64,12 @@ def test_image_mismatch_topic_and_original_evidence():
     assert "مغایرت با تصویر" in result.topics
     assert any("عکس" in item for item in result.evidence)
     assert result.sentiment == "منفی"
+
+
+
+def test_non_adjacent_image_mismatch_phrase():
+    result = analyze_review(
+        "رنگ پارچه با عکسی که در سایت گذاشته بودید کاملاً فرق داره. "
+        "کیفیتش هم اصلاً خوب نیست و از خریدم راضی نیستم."
+    )
+    assert "مغایرت با تصویر" in result.topics
