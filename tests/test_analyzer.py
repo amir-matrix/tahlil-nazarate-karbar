@@ -86,3 +86,19 @@ def test_shipping_delay_does_not_imply_purchase_experience():
 def test_explicit_order_process_still_maps_to_purchase_experience():
     result = analyze_review("فرآیند ثبت سفارش در سایت ساده بود و پرداخت راحت انجام شد.")
     assert "تجربه خرید" in result.topics
+
+
+
+def test_colloquial_positive_and_negative_adjectives_are_detected():
+    result = analyze_review("رنگ پارچه خوبه اما کیفیتش ضعیفه.")
+    assert result.sentiment == "ترکیبی"
+
+
+def test_ziibast_and_khoobi_are_positive():
+    result = analyze_review("رنگ پارچه زیباست و بافت آن کیفیت خوبی دارد.")
+    assert result.sentiment == "مثبت"
+
+
+def test_mixed_review_with_colloquial_positive_word():
+    result = analyze_review("قیمتش بالاست و فروشنده پاسخگو نیست؛ با این حال دوختش عالیه.")
+    assert result.sentiment == "ترکیبی"
