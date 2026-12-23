@@ -73,3 +73,16 @@ def test_non_adjacent_image_mismatch_phrase():
         "کیفیتش هم اصلاً خوب نیست و از خریدم راضی نیستم."
     )
     assert "مغایرت با تصویر" in result.topics
+
+
+
+def test_shipping_delay_does_not_imply_purchase_experience():
+    result = analyze_review("کیفیت پارچه عالی بود، اما سفارش با تأخیر به دستم رسید.")
+    assert "کیفیت" in result.topics
+    assert "ارسال" in result.topics
+    assert "تجربه خرید" not in result.topics
+
+
+def test_explicit_order_process_still_maps_to_purchase_experience():
+    result = analyze_review("فرآیند ثبت سفارش در سایت ساده بود و پرداخت راحت انجام شد.")
+    assert "تجربه خرید" in result.topics
