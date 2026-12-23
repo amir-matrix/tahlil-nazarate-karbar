@@ -155,6 +155,23 @@ def _sentiment_components(raw: str) -> tuple[float, float]:
     return positive, negative
 
 
+def _image_mismatch_evidence(raw: str) -> list[str]:
+    """Detect non-adjacent expressions saying the item differs from its photo."""
+    text = normalize(raw)
+    patterns = [
+        r"با\s+(?:عکس|تصویر)(?:ی)?\b.{0,80}?\bفرق\s+(?:داره|داشت|می\s+کنه|می\s+کند)",
+        r"\bفرق\s+(?:داره|داشت|می\s+کنه|می\s+کند)\b.{0,60}?\b(?:عکس|تصویر)",
+        r"مطابق\s+(?:عکس|تصویر)\s+نیست",
+        r"مثل\s+(?:عکس|تصویر)\s+نیست",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text)
+        if match:
+            # Return the matching phrase from normalized text as an auditable clue.
+            return [match.group(0)]
+    return []
+
+
 def analyze_review(review: str) -> Analysis:
     raw = str(review or "").strip()
     if not normalize(raw):
@@ -178,6 +195,8 @@ def analyze_review(review: str) -> Analysis:
         hits = []
         for term in terms:
             hits.extend(_find_matches(raw, term))
+        if topic == "مغایرت با تصویر":
+            hits.extend(_image_mismatch_evidence(raw))
         if hits:
             topics.append(topic)
             evidence.extend(hits[:2])
