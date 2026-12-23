@@ -29,11 +29,22 @@ python -m pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## آزمون‌های واحد
-```bash
+## نصب وابستگی‌های توسعه و اجرای آزمون‌ها
+برای نصب برنامه به همراه ابزار آزمون، از فایل وابستگی‌های توسعه استفاده کنید:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+در صورت نصب معمولی برنامه با `requirements.txt`، می‌توانید ابزار آزمون را جداگانه نصب کنید:
+
+```powershell
 python -m pip install pytest
 python -m pytest -q
 ```
+
+آزمون‌ها محلی هستند و برای اجرا به اینترنت یا API نیاز ندارند.
 
 ## ساختار
 - app.py: رابط Streamlit
