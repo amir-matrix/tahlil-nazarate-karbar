@@ -70,10 +70,15 @@ st.markdown(
       padding: 19px 21px; margin: 12px 0;
     }
     .section-label { color: var(--muted); font-size: .82rem; font-weight: 600; margin-bottom: 8px; }
+    .chip-list {
+      display: flex; flex-wrap: wrap; align-items: center;
+      gap: 8px; direction: rtl; margin: 5px 0 13px;
+    }
     .chip {
-      display: inline-block; background: #edf4f8; color: #28445a;
+      display: inline-flex; align-items: center; background: #edf4f8; color: #28445a;
       border: 1px solid #dce8ef; border-radius: 999px;
-      padding: 5px 11px; margin: 3px 4px 3px 0; font-size: .83rem;
+      padding: 7px 13px; margin: 0; font-size: .84rem; line-height: 1.6;
+      white-space: normal;
     }
     .evidence-chip { background: #f1f7f4; color: #246b55; border-color: #dcefe5; }
     .result-head { display:flex; align-items:center; justify-content:space-between; gap:12px; }
@@ -173,8 +178,9 @@ def render_result(review: str) -> None:
 
     st.markdown(
         f'<div class="section-card"><div class="section-label">موضوع‌های شناسایی‌شده</div>'
-        f'{topic_html}<div style="height:13px"></div>'
-        f'<div class="section-label">شواهد استخراج‌شده از متن اصلی</div>{evidence_html}</div>',
+        f'<div class="chip-list">{topic_html}</div>'
+        f'<div class="section-label">شواهد استخراج‌شده از متن اصلی</div>'
+        f'<div class="chip-list">{evidence_html}</div></div>',
         unsafe_allow_html=True,
     )
     st.markdown("**توضیح تحلیل**")
