@@ -25,8 +25,10 @@ def normalize(text: str) -> str:
     text = re.sub(r"[^\w\s]", " ", text, flags=re.UNICODE)
     text = _SPACE.sub(" ", text).strip().lower()
     # Normalize common colloquial copula spellings for phrase matching.
-    text = re.sub(r"\b(بالاست|گرونست|گرونه)\b", lambda m: {
-        "بالاست": "بالا است", "گرونست": "گرون است", "گرونه": "گرون است"
+    text = re.sub(r"\b(بالاست|گرونست|گرونه|خوبه|عالیه|ضعیفه|زیباست)\b", lambda m: {
+        "بالاست": "بالا است", "گرونست": "گرون است", "گرونه": "گرون است",
+        "خوبه": "خوب است", "عالیه": "عالی است", "ضعیفه": "ضعیف است",
+        "زیباست": "زیبا است",
     }[m.group(1)], text)
     return text
 
