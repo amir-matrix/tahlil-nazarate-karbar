@@ -102,3 +102,20 @@ def test_ziibast_and_khoobi_are_positive():
 def test_mixed_review_with_colloquial_positive_word():
     result = analyze_review("قیمتش بالاست و فروشنده پاسخگو نیست؛ با این حال دوختش عالیه.")
     assert result.sentiment == "ترکیبی"
+
+
+
+def test_price_and_value_review_does_not_add_unrelated_topics():
+    result = analyze_review("قیمت این پارچه مناسب است و ارزش خرید دارد.")
+    assert result.topics == ["قیمت"]
+
+
+def test_fast_delivery_review_maps_to_shipping_not_packaging():
+    result = analyze_review("بسته خیلی سریع و به موقع به دستم رسید.")
+    assert "ارسال" in result.topics
+    assert "بسته‌بندی" not in result.topics
+
+
+def test_variety_review_does_not_add_quality_without_quality_evidence():
+    result = analyze_review("تنوع رنگ و طرح‌ها زیاد است و انتخاب‌های خوبی دارد.")
+    assert result.topics == ["تنوع و موجودی"]
