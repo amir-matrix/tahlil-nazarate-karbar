@@ -159,7 +159,7 @@ def _image_mismatch_evidence(raw: str) -> list[str]:
     """Detect non-adjacent expressions saying the item differs from its photo."""
     text = normalize(raw)
     patterns = [
-        r"با\s+(?:عکس|تصویر)(?:ی)?\b.{0,80}?\bفرق\s+(?:داره|داشت|می\s+کنه|می\s+کند)",
+        r"(?:با\s+)?(?:عکس|عکسی|تصویر|تصویری)\s+.{0,100}?\s+فرق\s+(?:داره|داشت|می\s+کنه|می\s+کند)",
         r"\bفرق\s+(?:داره|داشت|می\s+کنه|می\s+کند)\b.{0,60}?\b(?:عکس|تصویر)",
         r"مطابق\s+(?:عکس|تصویر)\s+نیست",
         r"مثل\s+(?:عکس|تصویر)\s+نیست",
