@@ -17,7 +17,6 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
     :root {
       --ink: #17243b;
       --muted: #718096;
@@ -28,7 +27,7 @@ st.markdown(
       --canvas: #f5f7fb;
     }
     html, body, [class*="css"], button, input, textarea {
-      font-family: 'Vazirmatn', Tahoma, sans-serif !important;
+      font-family: Tahoma, 'Segoe UI', sans-serif !important;
       direction: rtl;
     }
     [data-testid="stAppViewContainer"] { direction: rtl; background: var(--canvas); }
