@@ -51,8 +51,12 @@ def _sentiment_score(text: str) -> float:
   for phrase, weight in lexicon.items():
    p = normalize(phrase)
    if not _contains(text,p): continue
-   before = text[:text.find(p)].split()[-3:]
-   negated = any(w in NEGATIONS or w.startswith("نمی") for w in before)
+   start = text.find(p)
+   before = text[:start].split()[-3:]
+   after = text[start + len(p):].split()[:2]
+   negated_before = any(w in NEGATIONS or w.startswith("نمی") for w in before)
+   negated_after = sign > 0 and any(w in NEGATIONS or w.startswith("نمی") for w in after)
+   negated = negated_before or negated_after
    intensity = INTENSIFIERS.get(before[-1],1.0) if before else 1.0
    score += sign * weight * intensity * (-1 if negated else 1)
  return score
